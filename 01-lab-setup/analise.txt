@@ -1,0 +1,38 @@
+
+# Etapa 01 - Reconhecimento do Metasploitable 2
+
+## Objetivo
+Identificar os serviços de rede disponíveis na máquina
+Metasploitable 2 utilizando o Nmap.
+
+## Ambiente
+- Sistema de análise: Kali Linux
+- Sistema analisado: Metasploitable 2
+- IP Kali: 192.168.56.102
+- IP Metasploitable: 192.168.56.101
+- Rede: 192.168.56.0/24
+
+## Ferramenta
+Nmap 7.99
+
+## Comando utilizado
+nmap -sV --top-ports 100 192.168.56.101
+
+## Resultado
+- 18 portas abertas identificadas.
+- 82 portas fechadas identificadas.
+- Serviços FTP, SSH, Telnet, HTTP, SMB,
+  bancos de dados, NFS e VNC encontrados.
+
+## Análise
+Foram identificados diversos serviços com versões
+antigas, incluindo protocolos que merecem atenção
+especial devido às suas características de segurança.
+
+Os serviços SMB, FTP e Telnet serão priorizados
+nas próximas etapas do laboratório.
+
+## Conclusão
+O reconhecimento inicial permitiu identificar a
+superfície de exposição da máquina virtual e
+estabelecer os próximos pontos de investigação.

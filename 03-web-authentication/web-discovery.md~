@@ -1,0 +1,47 @@
+
+# Descoberta de Aplicações Web
+
+## Objetivo
+Identificar aplicações disponibilizadas pelo servidor
+Web do Metasploitable 2.
+
+## Endereço analisado
+http://192.168.56.101
+
+## Aplicações identificadas
+
+- TWiki
+- phpMyAdmin
+- Mutillidae
+- DVWA
+- WebDAV
+
+## Achados
+
+1. Divulgação de aplicações instaladas.
+2. Exposição de informações sobre o ambiente.
+3. Indicação de credenciais padrão na página inicial.
+4. Aviso sobre os riscos de exposição da máquina.
+
+## Riscos
+
+A divulgação de informações pode facilitar o
+reconhecimento do ambiente por terceiros.
+
+Credenciais padrão representam risco quando
+permanecem habilitadas em ambientes acessíveis.
+
+## Recomendações
+
+- Remover aplicações desnecessárias.
+- Restringir páginas administrativas.
+- Alterar credenciais padrão.
+- Restringir o acesso aos serviços.
+- Evitar exposição de informações internas.
+
+## Conclusão
+
+A página inicial revelou informações importantes
+sobre a infraestrutura e as aplicações disponíveis.
+Essas informações devem ser controladas em
+ambientes corporativos.

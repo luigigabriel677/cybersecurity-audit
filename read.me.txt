@@ -1,0 +1,181 @@
+cat > README.md <<'FIM_README'
+# Projeto de Auditoria de Cibersegurança
+
+## 1. Sobre o projeto
+
+Este projeto apresenta uma auditoria de segurança realizada em um laboratório virtual controlado, utilizando Kali Linux como máquina de análise e Metasploitable 2 como máquina de testes.
+
+O objetivo foi estudar ferramentas e técnicas de auditoria, identificar serviços expostos, analisar configurações de autenticação e permissões e documentar possíveis vulnerabilidades.
+
+Todos os testes foram realizados em ambiente isolado, com finalidade educacional.
+
+## 2. Ambiente de laboratório
+
+| Componente | Informação |
+|---|---|
+| Máquina de análise | Kali Linux |
+| Máquina alvo | Metasploitable 2 |
+| IP do Kali Linux | 192.168.56.102 |
+| IP do Metasploitable 2 | 192.168.56.101 |
+| Virtualização | Oracle VirtualBox |
+| Rede | Rede virtual isolada |
+
+A conectividade entre as máquinas foi validada por meio de testes de comunicação com o comando ping.
+
+## 3. Ferramentas utilizadas
+
+- **Nmap:** identificação de portas abertas e serviços de rede.
+- **smbclient:** enumeração e interação com compartilhamentos SMB.
+- **Medusa:** estudo da ferramenta e de seu funcionamento em auditorias de autenticação.
+- **Kali Linux:** ambiente de ferramentas para análise de segurança.
+- **Metasploitable 2:** máquina virtual intencionalmente vulnerável para práticas de laboratório.
+
+Também foram utilizados comandos Linux para análise de arquivos, organização de evidências e documentação dos resultados.
+
+## 4. Etapas do projeto
+
+### 4.1. Configuração do laboratório
+
+Foi preparado um ambiente virtual com Kali Linux e Metasploitable 2.
+
+As máquinas foram configuradas em uma rede isolada, permitindo a realização dos testes sem direcioná-los a sistemas externos.
+
+A comunicação entre as máquinas foi confirmada.
+
+### 4.2. Reconhecimento de serviços com Nmap
+
+Foi realizado um reconhecimento inicial utilizando:
+
+`nmap -sV --top-ports 100 192.168.56.101`
+
+O resultado identificou 18 portas abertas entre as 100 principais portas TCP verificadas.
+
+Entre os serviços identificados estavam:
+
+| Porta | Serviço |
+|---|---|
+| 21 | FTP |
+| 22 | SSH |
+| 23 | Telnet |
+| 25 | SMTP |
+| 53 | DNS |
+| 80 | HTTP |
+| 111 | RPC |
+| 139 | NetBIOS / SMB |
+| 445 | SMB |
+| 3306 | MySQL |
+| 5432 | PostgreSQL |
+| 5900 | VNC |
+
+A identificação desses serviços permitiu direcionar as etapas seguintes da auditoria.
+
+### 4.3. Análise de autenticação e usuários
+
+Foi estudado o contexto de autenticação e os riscos relacionados ao uso de credenciais fracas ou configurações inadequadas.
+
+Essa etapa também serviu para compreender a importância de políticas de senhas, controle de acesso e proteção de contas.
+
+### 4.4. Análise de wordlists
+
+Foram estudados arquivos de wordlists e sua utilização em atividades de auditoria de segurança.
+
+O objetivo foi compreender como listas de palavras e credenciais de teste podem ser utilizadas em avaliações controladas e por que sua exposição representa um risco.
+
+### 4.5. Estudo da ferramenta Medusa
+
+Foi realizada uma análise da ferramenta Medusa, incluindo sua finalidade e seu uso em avaliações de autenticação.
+
+A etapa teve caráter de estudo e documentação. Não foi executada uma tentativa automatizada de descoberta de senhas durante essa fase.
+
+### 4.6. Análise de serviços web
+
+Foi realizada uma inspeção inicial do serviço HTTP disponível na máquina alvo.
+
+O servidor apresentou Apache 2.2.8 (Ubuntu), com suporte a DAV/2.
+
+Também foram identificadas páginas e aplicações disponibilizadas no ambiente Metasploitable 2, incluindo interfaces de treinamento e ferramentas web.
+
+### 4.7. Análise SMB
+
+Foi realizada uma análise específica do serviço SMB, utilizando Nmap e smbclient.
+
+O reconhecimento das portas 139 e 445 confirmou que o serviço Samba estava acessível.
+
+Na enumeração dos compartilhamentos, foram identificados:
+
+- print$
+- tmp
+- opt
+- IPC$
+- ADMIN$
+
+O servidor também permitiu a listagem anônima dos compartilhamentos.
+
+Posteriormente, foi testado o acesso ao compartilhamento `tmp`, utilizando uma conexão SMB sem senha.
+
+O teste confirmou que era possível estabelecer uma sessão anônima e transferir um arquivo de teste para o servidor.
+
+O arquivo `auditoria-lab.txt`, com 53 bytes, foi enviado com sucesso e sua presença foi confirmada por meio da listagem do compartilhamento remoto.
+
+**Principal descoberta da auditoria SMB:** o compartilhamento `tmp` permitia gravação de arquivos sem autenticação.
+
+Essa configuração representa um risco de segurança, pois possibilita o armazenamento não autorizado de arquivos por usuários sem credenciais.
+
+O procedimento foi realizado com um arquivo inofensivo, criado exclusivamente para o teste.
+
+## 5. Principais resultados
+
+Durante o projeto, foram obtidos os seguintes resultados:
+
+- Configuração e validação da comunicação entre as máquinas virtuais.
+- Identificação de 18 portas abertas no reconhecimento inicial.
+- Identificação de diversos serviços de rede expostos na máquina de laboratório.
+- Inspeção inicial do serviço HTTP.
+- Estudo de autenticação, usuários, senhas e wordlists.
+- Estudo da ferramenta Medusa.
+- Identificação dos serviços SMB nas portas 139 e 445.
+- Enumeração anônima dos compartilhamentos SMB.
+- Comprovação de escrita anônima no compartilhamento `tmp`.
+- Transferência e confirmação de um arquivo de teste no servidor remoto.
+
+## 6. Recomendações de segurança
+
+Com base nas descobertas, recomenda-se:
+
+- Restringir serviços de rede aos dispositivos que realmente necessitam de acesso.
+- Revisar portas abertas e regras de firewall.
+- Utilizar versões atualizadas e suportadas dos serviços.
+- Exigir autenticação nos compartilhamentos quando aplicável.
+- Revisar permissões de leitura e escrita.
+- Desabilitar acessos anônimos desnecessários.
+- Adotar políticas de senhas seguras.
+- Monitorar atividades e acessos aos serviços.
+
+## 7. Estrutura do repositório
+
+| Diretório | Conteúdo |
+|---|---|
+| 01-lab-setup | Preparação e reconhecimento inicial do laboratório |
+| 02-users-passwords | Estudos sobre usuários, senhas e autenticação |
+| 03-web-authentication | Análise relacionada aos serviços web |
+| 04-wordlists | Estudo e análise de wordlists |
+| 05-medusa | Documentação e estudo da ferramenta Medusa |
+| 06-smb-enumeration | Relatório da análise SMB e evidências |
+
+## 8. Considerações finais
+
+O projeto proporcionou uma experiência prática de reconhecimento de rede, identificação de serviços e análise de configurações de segurança em um ambiente controlado.
+
+A principal descoberta prática ocorreu durante a análise SMB, quando foi comprovado que um compartilhamento permitia gravação anônima de arquivos.
+
+Além da utilização das ferramentas, o projeto reforçou a importância de interpretar resultados, avaliar riscos, registrar evidências e propor medidas de correção.
+
+Este repositório documenta o processo de aprendizagem e os resultados obtidos durante a auditoria em laboratório.
+
+---
+
+**Projeto educacional de Cibersegurança**
+
+Ambiente: Kali Linux + Metasploitable 2  
+Virtualização: Oracle VirtualBox
+FIM_README
